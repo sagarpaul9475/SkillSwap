@@ -1,4 +1,14 @@
 {
   "name": "SkillSwapApp",
-  "displayName": "SkillSwapApp"
+  "displayName": "SkillSwapApp",
+
+  "expo": {
+    "name": "SkillSwapApp",
+    "slug": "SkillSwapApp",
+    "scheme": "skillswapapp",
+    "plugins": [
+      "expo-font",
+      "expo-web-browser"
+    ]
+  }
 }

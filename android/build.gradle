@@ -2,9 +2,9 @@ buildscript {
     ext {
         buildToolsVersion = "35.0.0"
         minSdkVersion = 24
-        compileSdkVersion = 35
-        targetSdkVersion = 35
-        ndkVersion = "27.1.12297006"
+        compileSdkVersion = 36
+        targetSdkVersion = 36
+        ndkVersion = "26.1.10909125"
         kotlinVersion = "2.0.21"
     }
     repositories {
@@ -12,10 +12,39 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath("com.android.tools.build:gradle")
+        // Android Gradle Plugin (AGP)
+        classpath("com.android.tools.build:gradle:8.5.2")
+
+        // React Native Gradle Plugin
         classpath("com.facebook.react:react-native-gradle-plugin")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+
+        // Kotlin Gradle Plugin
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
+
+        // Expo Gradle Plugin (needed for expo-modules)
+        classpath("expo.modules:expo-gradle-plugin:0.12.1")
     }
 }
 
+allprojects {
+    repositories {
+        mavenCentral()
+        google()
+
+        // Required for React Native
+        maven {
+            url("$rootDir/../node_modules/react-native/android")
+        }
+
+        // Required for JSC / Hermes
+        maven {
+            url("$rootDir/../node_modules/jsc-android/dist")
+        }
+    }
+}
+
+// React Native Root Project Plugin
 apply plugin: "com.facebook.react.rootproject"
+
+// Expo Root Project Plugin
+apply plugin: "expo-root-project"
